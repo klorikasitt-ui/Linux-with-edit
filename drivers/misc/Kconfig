@@ -644,6 +644,23 @@ config MCHP_LAN966X_PCI
 	    - lan966x-miim (MDIO_MSCC_MIIM)
 	    - lan966x-switch (LAN966X_SWITCH)
 
+             config ESP8266_CORE_SYSTEM
+	tristate "ESP8266 multi-subsystem loader for RISC-V 32-bit"
+	depends on RISCV && !64BIT
+	depends on SPI && NET && INET && GPIOLIB
+	select GENERIC_IRQ_CHIP
+	help
+	  This driver provides a high-performance kernel loader system for 
+	  32-bit RISC architectures. It manages multi-subsystem operations 
+	  including SPI communication, network stack integration, and 
+	  DMA-backed memory mapping.
+
+	  Developed by Burak Yakub Gucer, this module is designed for 
+	  minimalist and dependency-efficient system architectures.
+
+	  If unsure, say N.
+
+
 source "drivers/misc/c2port/Kconfig"
 source "drivers/misc/eeprom/Kconfig"
 source "drivers/misc/cb710/Kconfig"
